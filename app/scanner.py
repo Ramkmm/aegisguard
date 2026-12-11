@@ -1,4 +1,4 @@
-import re
+﻿import re
 from urllib.parse import urlparse
 from transformers import pipeline
 from faster_whisper import WhisperModel
@@ -32,7 +32,7 @@ class ThreatEngine:
             flags.append("Multilingual social engineering pattern detected")
         total_risk = min(round(max(scam_prob, url_risk) + (0.15 if urls and scam_prob > 0.5 else 0.0), 2), 1.0)
         verdict = "HIGH_RISK" if total_risk >= 0.70 else ("SUSPICIOUS" if total_risk >= 0.40 else "SAFE")
-        explanation = "Strong indicators of phishing or malicious links." if verdict == "HIGH_RISKN else "Contains unverified links or persuasive language." if verdict == "SUSPICIOUS" else "No significant scam patterns found."
+        explanation = "Strong indicators of phishing or malicious links." if verdict == "HIGH_RISK" else "Contains unverified links or persuasive language." if verdict == "SUSPICIOUS" else "No significant scam patterns found."
         return {"risk_score": total_risk, "verdict": verdict, "detected_urls": urls, "flags": flags, "explanation": explanation}
 
     def analyze_audio(self, file_path: str):
@@ -41,3 +41,4 @@ class ThreatEngine:
         analysis = self.analyze_text(transcript)
         analysis["transcribed_text"] = transcript
         return analysis
+
