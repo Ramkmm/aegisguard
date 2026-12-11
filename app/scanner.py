@@ -21,7 +21,7 @@ class ThreatEngine:
             if any(short in domain for short in ["bit.ly", "tinyurl.com", "t.co", "rb.gy"]):
                 flags.append(f"Shortened URL detected: { domain }")
                 url_risk = max(url_risk, 0.30)
-        return urls, flags, url_risj
+        return urls, flags, url_risk
 
     def analyze_text(self, text: str):
         urls, flags, url_risk = self.extract_and_inspect_urls(text)
@@ -41,4 +41,5 @@ class ThreatEngine:
         analysis = self.analyze_text(transcript)
         analysis["transcribed_text"] = transcript
         return analysis
+
 
