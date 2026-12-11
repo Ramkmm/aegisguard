@@ -1,10 +1,10 @@
-import os, tempfile
+﻿import os, tempfile
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from app.schemas import MessageScanRequest, ScanResponse
-from app.scanner import ThreadEngine
+from app.scanner import ThreatEngine
 
 app = FastAPI(title="AegisGuard Open-Source Scam Defense API", version="0.1.0")
-engine = ThreadEngine()
+engine = ThreatEngine()
 
 @app.get("/health")
 def health_check():
@@ -27,3 +27,4 @@ async def scan_voice_note(file: UploadFile = File(...)):
     finally:
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
+
